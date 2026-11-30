@@ -4,10 +4,12 @@ import {
   ArrowDownToLine,
   Award,
   BadgeCheck,
+  Cpu,
   ExternalLink,
   Eye,
   FileText,
   GraduationCap,
+  Sparkles,
   Trophy,
   X,
 } from 'lucide-react';
@@ -69,26 +71,28 @@ export function SkillsAndAchievementsSection({
       <section
         id="skills"
         aria-labelledby="skills-heading"
-        className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 lg:py-24 transition-colors duration-200"
+        className="relative overflow-hidden py-20 lg:py-28 bg-[var(--bg-canvas)] transition-colors duration-300"
       >
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold text-[#A53DFF] dark:text-[#C084FC]">
-              Technical Stack
-            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-cyan-500/30 bg-cyan-950/30 px-3.5 py-1 text-xs font-semibold text-cyan-300 backdrop-blur-md">
+              <Cpu className="h-3.5 w-3.5 text-cyan-400" />
+              <span>Technical Stack</span>
+            </div>
+
             <h2
               id="skills-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl"
             >
-              Skills & Core Competencies
+              Skills & Core <span className="gradient-text-primary">Competencies</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
-              From PyTorch inference and LLM post-training frameworks to full-stack web APIs and
-              cloud deployments.
+
+            <p className="mt-3.5 text-base leading-relaxed text-[var(--text-muted)]">
+              From PyTorch deep learning and LLM post-training workflows to modern full-stack web applications and cloud deployments.
             </p>
           </div>
 
-          <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
+          <div className="mt-14 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-6">
             {SKILL_GROUPS.map((group, index) => {
               const highlighted = isSkillGroupHighlighted(group, activeLensId);
               const spanClass = index < 3 ? 'lg:col-span-2' : 'lg:col-span-3';
@@ -97,16 +101,16 @@ export function SkillsAndAchievementsSection({
               return (
                 <div
                   key={group.id}
-                  className={`flex flex-col justify-between rounded-2xl border p-6 shadow-[var(--shadow-card)] transition-colors duration-150 ${spanClass} ${
+                  className={`devport-glass-card flex flex-col justify-between rounded-2xl border p-6 transition-all duration-300 hover:-translate-y-1 ${spanClass} ${
                     highlighted
-                      ? 'border-[#A53DFF]/55 bg-[var(--bg-highlight)]/60 dark:border-[#C084FC]/55'
-                      : 'border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:border-[#A53DFF]/40'
+                      ? 'border-pink-500/60 shadow-[0_10px_30px_rgba(236,72,153,0.2)]'
+                      : 'border-white/10 hover:border-pink-500/40 hover:shadow-xl'
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-3 border-b border-[var(--border-hairline)] pb-4">
+                    <div className="flex items-center justify-between gap-3 border-b border-white/10 pb-4">
                       <div className="flex items-center gap-3 min-w-0">
-                        <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-[var(--accent-soft)] font-mono text-xs font-bold tabular-nums text-[#A53DFF] dark:text-[#C084FC]">
+                        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-500/20 font-mono text-xs font-bold tabular-nums text-pink-400 border border-pink-500/30">
                           0{index + 1}
                         </span>
                         <h3 className="font-display text-base font-bold text-[var(--text-primary)] truncate">
@@ -114,7 +118,7 @@ export function SkillsAndAchievementsSection({
                         </h3>
                       </div>
                       {highlighted && (
-                        <span className="font-mono text-[11px] font-semibold text-[#A53DFF] dark:text-[#C084FC] shrink-0">
+                        <span className="rounded-full border border-pink-500/30 bg-pink-500/10 px-2.5 py-0.5 font-mono text-[10px] font-bold text-pink-400 shrink-0">
                           Priority
                         </span>
                       )}
@@ -123,15 +127,15 @@ export function SkillsAndAchievementsSection({
                       className={`mt-4 text-sm text-[var(--text-secondary)] ${
                         isTwoColItems
                           ? 'grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2'
-                          : 'space-y-2'
+                          : 'space-y-2.5'
                       }`}
                     >
                       {group.items.map((skill) => (
                         <li
                           key={skill}
-                          className="flex items-center justify-between border-b border-[var(--border-hairline)]/60 pb-1.5 last:border-b-0 last:pb-0"
+                          className="flex items-center justify-between border-b border-white/5 pb-1.5 last:border-b-0 last:pb-0"
                         >
-                          <span>{skill}</span>
+                          <span className="text-[13px]">{skill}</span>
                         </li>
                       ))}
                     </ul>
@@ -147,66 +151,67 @@ export function SkillsAndAchievementsSection({
       <section
         id="achievements"
         aria-labelledby="achievements-heading"
-        className="border-t border-[var(--border-hairline)] bg-[var(--bg-section-alt)] py-20 lg:py-24 transition-colors duration-200"
+        className="relative overflow-hidden py-20 lg:py-28 bg-[var(--bg-section-alt)] transition-colors duration-300"
       >
-        <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
+        <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
           <div className="mx-auto max-w-2xl text-center">
-            <p className="text-xs font-semibold text-[#A53DFF] dark:text-[#C084FC]">
-              Achievements & Credentials
-            </p>
+            <div className="inline-flex items-center gap-2 rounded-full border border-pink-500/30 bg-pink-950/30 px-3.5 py-1 text-xs font-semibold text-pink-300 backdrop-blur-md">
+              <Sparkles className="h-3.5 w-3.5 text-pink-400" />
+              <span>Achievements & Credentials</span>
+            </div>
+
             <h2
               id="achievements-heading"
-              className="mt-2 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+              className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl"
             >
-              Education, Honors & Certifications
+              Education, Honors & <span className="gradient-text-primary">Certifications</span>
             </h2>
-            <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
-              Academic excellence, national merit recognition, and {CERTIFICATIONS.length} verified
-              certifications across Oracle, AWS Academy, GeeksforGeeks, ECA Australia, and
-              LetsUpgrade.
+
+            <p className="mt-3.5 text-base leading-relaxed text-[var(--text-muted)]">
+              Academic excellence, national merit recognition, and {CERTIFICATIONS.length} verified credentials across Oracle, AWS Academy, GeeksforGeeks, ECA Australia, and LetsUpgrade.
             </p>
           </div>
 
           {/* Top 2-Column Honors Spotlight: B.Tech CSE + National Merit Rank #189 */}
-          <div className="mt-12 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div className="mt-14 grid grid-cols-1 gap-6 lg:grid-cols-12">
             {/* Academic Degree & 2x Dept Topper */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 shadow-[var(--shadow-card)] lg:col-span-6">
+            <div className="devport-glass-card flex flex-col justify-between rounded-2xl border border-white/10 p-7 shadow-xl lg:col-span-6">
               <div>
-                <div className="flex items-center gap-2.5 text-xs font-medium text-[var(--text-muted)]">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[#A53DFF] dark:text-[#C084FC]">
+                <div className="flex items-center gap-3 text-xs font-medium text-slate-400">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/20 to-blue-500/20 text-cyan-400 border border-cyan-400/30">
                     <GraduationCap className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span>Undergraduate Degree</span>
+                  <span className="text-white font-semibold">Undergraduate Degree</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">{PROFILE.graduationPeriod}</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                   {PROFILE.degree}
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">
+                <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
                   {PROFILE.university}
                 </p>
 
-                <div className="mt-6 grid grid-cols-2 gap-4 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-section-alt)] p-4">
+                <div className="mt-6 grid grid-cols-2 gap-4 rounded-xl border border-white/10 bg-black/30 p-4">
                   <div>
-                    <p className="text-xs text-[var(--text-muted)]">Cumulative GPA</p>
-                    <p className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+                    <p className="text-xs text-slate-400">Cumulative GPA</p>
+                    <p className="mt-1 font-mono text-2xl font-extrabold tabular-nums gradient-text-primary">
                       {PROFILE.cgpa}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-[var(--text-muted)]">Academic Standing</p>
-                    <p className="mt-1 font-display text-base font-bold text-[#A53DFF] dark:text-[#C084FC]">
+                    <p className="text-xs text-slate-400">Academic Standing</p>
+                    <p className="mt-1 font-display text-base font-bold text-pink-400">
                       {PROFILE.award}
                     </p>
                   </div>
                 </div>
               </div>
 
-              <div className="mt-6 flex items-start gap-3 border-t border-[var(--border-hairline)] pt-5">
+              <div className="mt-6 flex items-start gap-3 border-t border-white/10 pt-5">
                 <Award
-                  className="mt-0.5 h-5 w-5 shrink-0 text-[#A53DFF] dark:text-[#C084FC]"
+                  className="mt-0.5 h-5 w-5 shrink-0 text-cyan-400"
                   aria-hidden="true"
                 />
                 <p className="text-sm leading-relaxed text-[var(--text-secondary)]">
@@ -216,21 +221,21 @@ export function SkillsAndAchievementsSection({
             </div>
 
             {/* National Level Merit Achievement Spotlight */}
-            <div className="flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-7 shadow-[var(--shadow-card)] lg:col-span-6">
+            <div className="devport-glass-card flex flex-col justify-between rounded-2xl border border-white/10 p-7 shadow-xl lg:col-span-6">
               <div>
-                <div className="flex items-center gap-2.5 text-xs font-medium text-[var(--text-muted)]">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[var(--accent-soft)] text-[#A53DFF] dark:text-[#C084FC]">
+                <div className="flex items-center gap-3 text-xs font-medium text-slate-400">
+                  <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-pink-500/20 to-purple-500/20 text-pink-400 border border-pink-500/30">
                     <Trophy className="h-4 w-4" aria-hidden="true" />
                   </span>
-                  <span>National Merit Recognition</span>
+                  <span className="text-white font-semibold">National Merit Recognition</span>
                   <span aria-hidden="true">·</span>
                   <span className="font-mono tabular-nums">Aug 3, 2025</span>
                 </div>
 
-                <h3 className="mt-4 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
+                <h3 className="mt-5 font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                   Rank #189 among 16,212 Contestants
                 </h3>
-                <p className="mt-1.5 text-sm font-medium text-[var(--text-secondary)]">
+                <p className="mt-1 text-sm font-medium text-[var(--text-secondary)]">
                   “Knowledge is Strength” National Level Online Scholarship Test
                 </p>
 
@@ -241,9 +246,9 @@ export function SkillsAndAchievementsSection({
               </div>
 
               {meritCert && (
-                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-hairline)] pt-5">
+                <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-5">
                   <div className="flex items-center gap-3">
-                    <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)]">
+                    <div className="h-12 w-16 shrink-0 overflow-hidden rounded-lg border border-white/10 bg-slate-900">
                       <img
                         src={meritCert.assetUrl}
                         alt="Certificate of Merit preview"
@@ -252,14 +257,14 @@ export function SkillsAndAchievementsSection({
                         className="h-full w-full object-cover"
                       />
                     </div>
-                    <span className="text-xs font-medium text-[var(--text-muted)]">
+                    <span className="text-xs font-medium text-slate-400">
                       Official Certificate of Merit
                     </span>
                   </div>
                   <button
                     type="button"
                     onClick={() => setPreviewCert(meritCert)}
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[#A53DFF] px-4 py-2 text-xs font-semibold text-[#A53DFF] dark:text-[#C084FC] dark:border-[#C084FC]/60 hover:bg-[#A53DFF] hover:text-white transition-colors whitespace-nowrap shrink-0"
+                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-xl border border-cyan-400/50 bg-cyan-950/30 px-4 py-2 text-xs font-semibold text-cyan-300 hover:bg-cyan-500 hover:text-white transition-colors whitespace-nowrap shrink-0"
                   >
                     <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>Preview Certificate</span>
@@ -270,21 +275,21 @@ export function SkillsAndAchievementsSection({
           </div>
 
           {/* Verified Certifications Catalog with Interactive Filter Tabs */}
-          <div className="mt-14">
+          <div className="mt-16">
             <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
               <div>
                 <h3 className="font-display text-2xl font-bold tracking-tight text-[var(--text-primary)]">
                   Verified Certifications ({CERTIFICATIONS.length})
                 </h3>
                 <p className="mt-1 text-sm text-[var(--text-muted)]">
-                  Inspect or download any original certificate directly from the credential ledger.
+                  Inspect or download any original certificate directly from the verified ledger.
                 </p>
               </div>
 
               <div
                 role="tablist"
                 aria-label="Filter certifications by category"
-                className="flex flex-wrap items-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+                className="flex flex-wrap items-center gap-1.5 rounded-xl border border-white/10 bg-[var(--bg-surface)]/80 p-1.5 backdrop-blur-md"
               >
                 {CERT_TABS.map((tab) => {
                   const isSelected = certFilter === tab.id;
@@ -300,10 +305,10 @@ export function SkillsAndAchievementsSection({
                       role="tab"
                       aria-selected={isSelected}
                       onClick={() => setCertFilter(tab.id)}
-                      className={`rounded-md px-3 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                      className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
                         isSelected
-                          ? 'bg-[#A53DFF] text-white shadow-xs'
-                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                          ? 'gradient-btn-primary shadow-sm'
+                          : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5'
                       }`}
                     >
                       {tab.label} ({count})
@@ -315,40 +320,40 @@ export function SkillsAndAchievementsSection({
 
             <div
               data-testid="certifications-grid"
-              className="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3"
+              className="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3"
             >
               {visibleCertifications.map((cert) => (
                 <article
                   key={cert.id}
-                  className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-[var(--shadow-card)] transition-[transform,border-color] duration-150 hover:-translate-y-0.5 hover:border-[#A53DFF]/45"
+                  className="group devport-glass-card flex flex-col justify-between rounded-2xl border border-white/10 p-5 shadow-lg transition-all duration-300 hover:-translate-y-1.5 hover:border-pink-500/40 hover:shadow-xl"
                 >
                   <div>
-                    {/* Visual certificate preview thumbnail for every credential */}
+                    {/* Visual certificate preview thumbnail */}
                     <button
                       type="button"
                       onClick={() => setPreviewCert(cert)}
                       aria-label={`Preview ${cert.title}`}
-                      className="mb-4 flex aspect-[16/11] w-full items-center justify-center overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-white p-1.5 shadow-xs transition-colors group-hover:border-[#A53DFF]/40"
+                      className="mb-4 flex aspect-[16/11] w-full items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white p-2 shadow-xs transition-transform duration-300 group-hover:scale-[1.01]"
                     >
                       <img
                         src={cert.previewImageUrl}
                         alt={cert.title}
                         referrerPolicy="no-referrer"
                         loading="lazy"
-                        className="h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                        className="h-full w-full object-contain"
                       />
                     </button>
 
                     <div className="flex items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
-                      <span className="truncate font-semibold text-[#A53DFF] dark:text-[#C084FC]">
+                      <span className="truncate font-semibold text-cyan-400">
                         {cert.issuer}
                       </span>
-                      <span className="font-mono tabular-nums whitespace-nowrap shrink-0">
+                      <span className="font-mono tabular-nums whitespace-nowrap shrink-0 text-slate-400">
                         {cert.date}
                       </span>
                     </div>
 
-                    <h4 className="mt-2.5 font-display text-base font-bold leading-snug text-[var(--text-primary)]">
+                    <h4 className="mt-2.5 font-display text-base font-bold leading-snug text-[var(--text-primary)] group-hover:text-pink-400 transition-colors">
                       {cert.title}
                     </h4>
 
@@ -358,17 +363,17 @@ export function SkillsAndAchievementsSection({
                     </p>
 
                     {cert.credentialId && (
-                      <p className="mt-2.5 font-mono text-[11px] text-[var(--text-muted)] truncate">
+                      <p className="mt-2 font-mono text-[11px] text-slate-400 truncate">
                         ID: {cert.credentialId}
                       </p>
                     )}
                   </div>
 
-                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] pt-3.5 text-xs font-semibold">
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-3.5 text-xs font-semibold">
                     <button
                       type="button"
                       onClick={() => setPreviewCert(cert)}
-                      className="inline-flex min-h-[36px] items-center gap-1.5 text-[#A53DFF] dark:text-[#C084FC] hover:underline underline-offset-4 whitespace-nowrap"
+                      className="inline-flex min-h-[36px] items-center gap-1.5 text-cyan-400 hover:text-pink-400 transition-colors whitespace-nowrap"
                     >
                       <Eye className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Preview</span>
@@ -381,7 +386,7 @@ export function SkillsAndAchievementsSection({
                           target="_blank"
                           rel="noopener noreferrer"
                           aria-label={`Open PDF for ${cert.title}`}
-                          className="inline-flex min-h-[36px] items-center gap-1 text-[var(--text-secondary)] hover:text-[#A53DFF] dark:hover:text-[#C084FC] transition-colors whitespace-nowrap"
+                          className="inline-flex min-h-[36px] items-center gap-1 text-slate-300 hover:text-pink-400 transition-colors whitespace-nowrap"
                         >
                           <FileText className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>PDF</span>
@@ -392,7 +397,7 @@ export function SkillsAndAchievementsSection({
                           href={cert.verifyUrl}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex min-h-[36px] items-center gap-1 text-[var(--text-secondary)] hover:text-[#A53DFF] dark:hover:text-[#C084FC] transition-colors whitespace-nowrap"
+                          className="inline-flex min-h-[36px] items-center gap-1 text-slate-300 hover:text-cyan-400 transition-colors whitespace-nowrap"
                         >
                           <BadgeCheck className="h-3.5 w-3.5" aria-hidden="true" />
                           <span>Verify</span>
@@ -402,7 +407,7 @@ export function SkillsAndAchievementsSection({
                         href={cert.assetUrl}
                         download
                         aria-label={`Download ${cert.title}`}
-                        className="inline-flex min-h-[36px] items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap"
+                        className="inline-flex min-h-[36px] items-center gap-1 text-slate-400 hover:text-white transition-colors whitespace-nowrap"
                       >
                         <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
                         <span>Save</span>
@@ -422,7 +427,7 @@ export function SkillsAndAchievementsSection({
           role="dialog"
           aria-modal="true"
           aria-labelledby="cert-lightbox-title"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0D0F14]/80 p-4 sm:p-6 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 sm:p-6 backdrop-blur-md"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               setPreviewCert(null);
@@ -433,16 +438,16 @@ export function SkillsAndAchievementsSection({
             initial={{ opacity: 0.85, scale: 0.985, y: 6 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.16, ease: [0.16, 1, 0.3, 1] }}
-            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-5 shadow-2xl sm:p-7"
+            className="relative max-h-[92vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-white/10 bg-[#0E1528] p-5 shadow-2xl sm:p-7"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-[var(--border-hairline)] pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-white/10 pb-4">
               <div>
-                <p className="text-xs font-semibold text-[#A53DFF] dark:text-[#C084FC]">
+                <p className="text-xs font-semibold text-pink-400">
                   {previewCert.issuer} · {previewCert.date}
                 </p>
                 <h3
                   id="cert-lightbox-title"
-                  className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]"
+                  className="mt-1 font-display text-xl font-bold text-white"
                 >
                   {previewCert.title}
                 </h3>
@@ -451,13 +456,13 @@ export function SkillsAndAchievementsSection({
                 type="button"
                 onClick={() => setPreviewCert(null)}
                 aria-label="Close certificate preview"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-[var(--border-hairline)] text-[var(--text-primary)] hover:border-[#A53DFF] transition-colors"
+                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/10 text-white hover:border-pink-500 hover:text-pink-400 transition-colors"
               >
                 <X className="h-5 w-5" aria-hidden="true" />
               </button>
             </div>
 
-            <div className="mt-5 flex items-center justify-center overflow-hidden rounded-xl border border-[var(--border-hairline)] bg-white p-2">
+            <div className="mt-5 flex items-center justify-center overflow-hidden rounded-xl border border-white/10 bg-white p-2">
               <img
                 src={previewCert.previewImageUrl}
                 alt={previewCert.title}
@@ -467,7 +472,7 @@ export function SkillsAndAchievementsSection({
             </div>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="text-xs text-[var(--text-muted)]">
+              <p className="text-xs text-slate-400">
                 {previewCert.highlight ? `${previewCert.highlight} · ` : ''}
                 {previewCert.domain}
               </p>
@@ -477,9 +482,9 @@ export function SkillsAndAchievementsSection({
                     href={previewCert.assetUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[#A53DFF] transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
                   >
-                    <FileText className="h-3.5 w-3.5" aria-hidden="true" />
+                    <FileText className="h-3.5 w-3.5 text-cyan-400" aria-hidden="true" />
                     <span>Open Original PDF</span>
                   </a>
                 )}
@@ -488,16 +493,16 @@ export function SkillsAndAchievementsSection({
                     href={previewCert.verifyUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:border-[#A53DFF] transition-colors whitespace-nowrap"
+                    className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-xs font-semibold text-white hover:bg-white/10 transition-colors whitespace-nowrap"
                   >
                     <span>External Verification</span>
-                    <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+                    <ExternalLink className="h-3.5 w-3.5 text-pink-400" aria-hidden="true" />
                   </a>
                 )}
                 <a
                   href={previewCert.assetUrl}
                   download
-                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-md bg-[#A53DFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#8C2BE8] transition-colors whitespace-nowrap"
+                  className="inline-flex min-h-[40px] items-center gap-1.5 rounded-xl gradient-btn-primary px-4 py-2 text-xs font-semibold text-white whitespace-nowrap"
                 >
                   <ArrowDownToLine className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Download Certificate</span>

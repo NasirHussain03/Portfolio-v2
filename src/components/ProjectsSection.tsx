@@ -1,4 +1,4 @@
-import { ArrowRight, ExternalLink, Github } from 'lucide-react';
+import { ArrowRight, ExternalLink, FolderKanban, Github } from 'lucide-react';
 import {
   PROFILE,
   type ProjectCategory,
@@ -17,8 +17,8 @@ interface ProjectsSectionProps {
 
 const CATEGORY_TABS: { id: ProjectCategory; label: string }[] = [
   { id: 'all', label: 'All Projects' },
-  { id: 'ai-cv', label: 'AI & Computer Vision' },
-  { id: 'full-stack', label: 'Full-Stack Systems' },
+  { id: 'ai-cv', label: 'AI & Vision' },
+  { id: 'full-stack', label: 'Full-Stack' },
   { id: 'automation', label: 'Automation & Tools' },
 ];
 
@@ -33,36 +33,39 @@ export function ProjectsSection({
     <section
       id="projects"
       aria-labelledby="projects-heading"
-      className="border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] py-20 lg:py-24 transition-colors duration-200"
+      className="relative overflow-hidden py-20 lg:py-28 bg-[var(--bg-canvas)] transition-colors duration-300"
     >
-      <div className="mx-auto max-w-[1200px] px-6 lg:px-8">
-        {/* Clean Centered Editorial Header (Brooklyn Portfolio Style) */}
+      {/* Background ambient lighting */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -top-40 left-1/2 h-96 w-96 -translate-x-1/2 rounded-full bg-purple-600/10 blur-3xl"
+      />
+
+      <div className="mx-auto max-w-[1240px] px-6 lg:px-8">
+        {/* Section Header (Centered Pill + Heading + Subtitle, matching Image 3) */}
         <div className="mx-auto max-w-2xl text-center">
+          <div className="inline-flex items-center gap-2 rounded-full border border-purple-500/30 bg-purple-950/30 px-4 py-1.5 text-xs font-semibold text-purple-300 backdrop-blur-md">
+            <FolderKanban className="h-3.5 w-3.5 text-purple-400" />
+            <span>Portfolio</span>
+          </div>
+
           <h2
             id="projects-heading"
-            className="font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl"
+            className="mt-4 font-display text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl md:text-5xl"
           >
-            Portfolio
+            Featured <span className="gradient-text-primary">Projects</span>
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
-            Selected AI pipelines, computer vision systems, and full-stack platforms from{' '}
-            <a
-              href={PROFILE.githubUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-[#A53DFF] dark:text-[#C084FC] hover:underline underline-offset-4"
-            >
-              github.com/{PROFILE.githubHandle}
-            </a>
-            .
+
+          <p className="mt-3.5 text-base leading-relaxed text-[var(--text-muted)]">
+            A collection of my recent work showcasing AI engineering, computer vision, and full-stack development.
           </p>
 
-          {/* Interactive Category Filter Control */}
-          <div className="mt-7 flex flex-col items-center gap-2">
+          {/* Interactive Category Filter Pills */}
+          <div className="mt-8 flex flex-col items-center gap-2.5">
             <div
               role="tablist"
               aria-label="Filter projects by category"
-              className="flex flex-wrap items-center justify-center gap-1 rounded-lg border border-[var(--border-hairline)] bg-[var(--bg-subtle)] p-1"
+              className="flex flex-wrap items-center justify-center gap-1.5 rounded-xl border border-white/10 dark:border-white/10 bg-[var(--bg-surface)]/80 p-1.5 backdrop-blur-md"
             >
               {CATEGORY_TABS.map((tab) => {
                 const isSelected = activeCategory === tab.id;
@@ -73,10 +76,10 @@ export function ProjectsSection({
                     role="tab"
                     aria-selected={isSelected}
                     onClick={() => onSelectCategory(tab.id)}
-                    className={`rounded-md px-3.5 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-colors duration-150 ${
+                    className={`rounded-lg px-4 py-1.5 text-xs font-semibold whitespace-nowrap shrink-0 transition-all duration-200 ${
                       isSelected
-                        ? 'bg-[#A53DFF] text-white shadow-xs'
-                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                        ? 'gradient-btn-primary shadow-sm'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-white/5'
                     }`}
                   >
                     {tab.label}
@@ -84,6 +87,7 @@ export function ProjectsSection({
                 );
               })}
             </div>
+
             <p className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
               Showing {projects.length} {projects.length === 1 ? 'project' : 'projects'}
               {activeLensId !== 'all' ? ' · Prioritized for active lens' : ''}
@@ -91,16 +95,16 @@ export function ProjectsSection({
           </div>
         </div>
 
-        {/* Clean Project Card Grid */}
+        {/* 3-Column Glassmorphic Project Card Grid (DevPort Image 3) */}
         {projects.length === 0 ? (
-          <div className="mt-12 rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-10 text-center">
+          <div className="mt-14 rounded-2xl border border-white/10 bg-[var(--bg-surface)] p-12 text-center">
             <p className="text-sm text-[var(--text-muted)]">
               No projects match this category filter.
             </p>
             <button
               type="button"
               onClick={() => onSelectCategory('all')}
-              className="mt-4 inline-flex items-center rounded-md bg-[#A53DFF] px-4 py-2 text-xs font-semibold text-white hover:bg-[#8C2BE8] transition-colors"
+              className="mt-4 inline-flex items-center rounded-xl gradient-btn-primary px-5 py-2 text-xs font-semibold"
             >
               Reset Filter
             </button>
@@ -108,7 +112,7 @@ export function ProjectsSection({
         ) : (
           <div
             data-testid="projects-grid"
-            className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-12"
+            className="mt-14 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           >
             {projects.map((project) => {
               const isLensMatch =
@@ -117,88 +121,95 @@ export function ProjectsSection({
               return (
                 <article
                   key={project.id}
-                  className={`group flex flex-col justify-between overflow-hidden rounded-2xl border bg-[var(--bg-surface)] shadow-[var(--shadow-card)] transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[var(--shadow-card-hover)] lg:col-span-6 ${
+                  className={`group devport-glass-card flex flex-col justify-between overflow-hidden rounded-2xl border transition-all duration-300 hover:-translate-y-1.5 ${
                     isLensMatch
-                      ? 'border-[#A53DFF]/55 dark:border-[#C084FC]/55'
-                      : 'border-[var(--border-hairline)] hover:border-[#A53DFF]/40'
+                      ? 'border-pink-500/60 shadow-[0_10px_30px_rgba(236,72,153,0.2)]'
+                      : 'border-white/10 hover:border-pink-500/40 hover:shadow-[0_15px_35px_rgba(236,72,153,0.15)]'
                   }`}
                 >
                   <div>
-                    {/* Visual Diagram Header */}
-                    <div className="p-5 pb-0">
-                      <ProjectDiagram type={project.diagramType} compact={!project.featured} />
+                    {/* Top Visual Diagram / Preview Banner */}
+                    <div className="relative h-44 w-full overflow-hidden bg-[#0A0E1A] p-4 flex items-center justify-center border-b border-white/5 group-hover:bg-[#0E1528] transition-colors">
+                      <div className="w-full max-w-[95%] transition-transform duration-300 group-hover:scale-[1.02]">
+                        <ProjectDiagram type={project.diagramType} compact={true} />
+                      </div>
+
+                      {/* Year pill */}
+                      <span className="absolute top-3 right-3 rounded-md bg-black/60 px-2 py-0.5 font-mono text-[10px] font-semibold text-slate-300 backdrop-blur-xs">
+                        {project.year}
+                      </span>
                     </div>
 
-                    <div className="p-6">
-                      {/* Clean unboxed category kicker */}
-                      <div className="flex items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
-                        <div className="flex items-center gap-2 min-w-0">
-                          <span className="truncate font-semibold text-[#A53DFF] dark:text-[#C084FC]">
-                            {project.categoryLabel}
-                          </span>
-                          <span aria-hidden="true">·</span>
-                          <span className="font-mono tabular-nums shrink-0">{project.year}</span>
-                          {isLensMatch && (
-                            <>
-                              <span aria-hidden="true">·</span>
-                              <span className="font-medium text-[var(--text-primary)] shrink-0">
-                                Role match
-                              </span>
-                            </>
-                          )}
-                        </div>
-                        {project.liveUrl && (
-                          <a
-                            href={project.liveUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 font-semibold text-[#A53DFF] dark:text-[#C084FC] hover:underline underline-offset-4 whitespace-nowrap shrink-0"
+                    {/* Card Content */}
+                    <div className="p-5 sm:p-6">
+                      {/* Tech / Category Badge Pills */}
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="rounded-full border border-purple-500/30 bg-purple-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-purple-300">
+                          {project.categoryLabel}
+                        </span>
+                        {project.stack.slice(0, 2).map((tech) => (
+                          <span
+                            key={tech}
+                            className="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-cyan-300"
                           >
-                            <span>Live Demo</span>
-                            <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                          </a>
+                            {tech}
+                          </span>
+                        ))}
+                        {isLensMatch && (
+                          <span className="rounded-full border border-pink-500/30 bg-pink-500/10 px-2 py-0.5 text-[10px] font-bold text-pink-300">
+                            ★ Match
+                          </span>
                         )}
                       </div>
 
-                      <h3 className="mt-2.5 font-display text-xl font-bold tracking-tight text-[var(--text-primary)]">
+                      {/* Title */}
+                      <h3 className="mt-3.5 font-display text-lg font-bold tracking-tight text-[var(--text-primary)] group-hover:text-pink-400 transition-colors line-clamp-1">
                         {project.title}
                       </h3>
 
-                      <p className="mt-2.5 line-clamp-3 text-sm leading-relaxed text-[var(--text-secondary)]">
+                      {/* Concise Description */}
+                      <p className="mt-2 text-sm leading-relaxed text-[var(--text-secondary)] line-clamp-2">
                         {project.summary}
-                      </p>
-
-                      <p className="mt-4 font-mono text-xs leading-relaxed text-[var(--text-muted)]">
-                        {project.stack.join(' · ')}
                       </p>
                     </div>
                   </div>
 
-                  {/* Clean Action Footer (Brooklyn Case Study Button Style) */}
-                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-hairline)] px-6 py-4">
+                  {/* Card Action Footer */}
+                  <div className="flex items-center justify-between border-t border-white/10 px-5 py-3.5 bg-black/20">
                     <button
                       type="button"
                       onClick={() => onOpenProject(project)}
-                      aria-label={`Inspect architecture for ${project.title}`}
-                      className="inline-flex min-h-[40px] items-center gap-2 rounded-md border border-[#A53DFF] px-4 py-2 text-xs font-semibold text-[#A53DFF] dark:text-[#C084FC] dark:border-[#C084FC]/60 hover:bg-[#A53DFF] hover:text-white dark:hover:bg-[#A53DFF] dark:hover:text-white transition-colors whitespace-nowrap shrink-0"
+                      className="inline-flex items-center gap-1.5 text-xs font-bold text-cyan-400 hover:text-pink-400 transition-colors"
                     >
-                      <span>Case Study</span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-150 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+                      <span>View Project</span>
+                      <ArrowRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
                     </button>
 
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`View GitHub source for ${project.title}`}
-                      className="inline-flex min-h-[40px] items-center gap-1.5 text-sm font-medium text-[var(--text-muted)] hover:text-[var(--text-primary)] transition-colors whitespace-nowrap shrink-0"
-                    >
-                      <Github className="h-4 w-4" aria-hidden="true" />
-                      <span>Source Code</span>
-                    </a>
+                    <div className="flex items-center gap-2">
+                      <a
+                        href={project.repoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Source code for ${project.title}`}
+                        className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
+                        title="GitHub Repo"
+                      >
+                        <Github className="h-3.5 w-3.5" />
+                      </a>
+
+                      {project.liveUrl && (
+                        <a
+                          href={project.liveUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={`Live demo for ${project.title}`}
+                          className="flex h-8 w-8 items-center justify-center rounded-lg border border-white/10 bg-white/5 hover:bg-white/15 text-slate-300 hover:text-white transition-colors"
+                          title="Live Demo"
+                        >
+                          <ExternalLink className="h-3.5 w-3.5" />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </article>
               );
@@ -206,12 +217,13 @@ export function ProjectsSection({
           </div>
         )}
 
-        <div className="mt-10 text-center">
+        {/* Bottom CTA to GitHub */}
+        <div className="mt-14 text-center">
           <a
             href={PROFILE.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-md bg-[#A53DFF] px-6 py-2.5 text-sm font-semibold text-white hover:bg-[#8C2BE8] transition-colors whitespace-nowrap"
+            className="inline-flex min-h-[46px] items-center justify-center gap-2 rounded-xl gradient-btn-primary px-7 py-2.5 text-sm font-bold shadow-lg"
           >
             <span>More Projects on GitHub</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />

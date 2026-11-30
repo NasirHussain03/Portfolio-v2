@@ -80,7 +80,7 @@ export const RESUME_ASSET_PATH =
 
 export const RESUME_DOWNLOAD_FILENAME = 'MD_Nasir_Hussain_Resume.pdf';
 
-export const PROFILE_IMAGE_PATH = '/assets/aistudio/Nasir_Pic_a32578fb.jpeg';
+export const PROFILE_IMAGE_PATH = '/assets/aistudio/Nasir_Pic_new.jpg';
 
 export const PROFILE = {
   fullName: 'Md Nasir Hussain',

@@ -50,7 +50,7 @@ export function ScrollProgressBar() {
         style={{
           scaleX: prefersReducedMotion ? scrollYProgress : smoothProgress,
         }}
-        className="h-full w-full origin-left bg-gradient-to-r from-[#A53DFF] via-[#C026D3] to-[#7C3AED] dark:from-[#A855F7] dark:via-[#C084FC] dark:to-[#E879F9] will-change-transform"
+        className="h-full w-full origin-left bg-gradient-to-r from-cyan-400 via-pink-500 to-purple-600 shadow-[0_0_12px_rgba(236,72,153,0.5)] will-change-transform"
       />
     </div>
   );

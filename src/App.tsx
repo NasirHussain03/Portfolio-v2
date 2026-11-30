@@ -25,6 +25,7 @@ import {
 import { Navbar } from './components/Navbar';
 import { ScrollProgressBar } from './components/ScrollProgressBar';
 import { HeroSection } from './components/HeroSection';
+import { AboutSection } from './components/AboutSection';
 import { ProjectsSection } from './components/ProjectsSection';
 import { ExperienceSection } from './components/ExperienceSection';
 import { SkillsAndAchievementsSection } from './components/SkillsAndAchievementsSection';
@@ -100,6 +101,8 @@ export default function App() {
           onOpenProjectById={handleOpenProjectById}
         />
 
+        <AboutSection />
+
         <ProjectsSection
           projects={visibleProjects}
           activeCategory={activeCategory}
@@ -115,27 +118,44 @@ export default function App() {
         <ResumeAndContactSection activeLens={activeLens} />
       </main>
 
-      {/* Brooklyn-Style Clean Dark Slate Footer */}
-      <footer className="border-t border-white/10 bg-[#2B384C] dark:bg-[#090B10] py-10 text-xs text-[#CBD5E1]">
-        <div className="mx-auto flex max-w-[1200px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
-          <a href="#top" className="inline-flex items-center gap-2.5 text-white">
+      {/* DevPort Sleek Cosmic Footer */}
+      <footer className="border-t border-white/10 bg-[#070A14] py-12 text-xs text-slate-400">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-center lg:px-8">
+          <a href="#top" className="inline-flex items-center gap-3 text-white group">
             <span
               aria-hidden="true"
-              className="flex h-8 w-8 items-center justify-center rounded-full bg-[#A53DFF] font-display text-sm font-bold text-white"
+              className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400 via-pink-500 to-purple-600 font-display text-sm font-extrabold text-white shadow-md transition-transform duration-200 group-hover:scale-105"
             >
-              N
+              NH
             </span>
-            <span className="font-display text-base font-bold tracking-tight">
-              {PROFILE.fullName}
-            </span>
+            <div className="flex flex-col">
+              <span className="font-display text-base font-bold tracking-tight">
+                {PROFILE.fullName}
+              </span>
+              <span className="font-mono text-[10px] text-slate-400">
+                AI & Full-Stack Engineer
+              </span>
+            </div>
           </a>
 
-          <div className="flex flex-wrap items-center gap-5">
+          <div className="flex flex-wrap items-center gap-6">
+            <a
+              href="#about"
+              className="hover:text-pink-400 transition-colors"
+            >
+              About
+            </a>
+            <a
+              href="#projects"
+              className="hover:text-pink-400 transition-colors"
+            >
+              Projects
+            </a>
             <a
               href={PROFILE.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              className="hover:text-pink-400 transition-colors"
             >
               GitHub
             </a>
@@ -143,7 +163,7 @@ export default function App() {
               href={PROFILE.linkedinUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="hover:text-white transition-colors"
+              className="hover:text-cyan-400 transition-colors"
             >
               LinkedIn
             </a>
@@ -162,8 +182,8 @@ export default function App() {
             </a>
           </div>
 
-          <p className="text-[#94A3B8]">
-            © {new Date().getFullYear()} {PROFILE.fullName}
+          <p className="text-slate-500">
+            © {new Date().getFullYear()} {PROFILE.fullName}. Built with React & Vite.
           </p>
         </div>
       </footer>

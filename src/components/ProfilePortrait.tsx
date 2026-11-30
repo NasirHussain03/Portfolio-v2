@@ -17,7 +17,7 @@ export function ProfilePortrait({
       return (
         <div
           aria-label={PROFILE.fullName}
-          className={`flex h-full w-full items-center justify-center bg-[#A53DFF] font-display text-sm font-bold text-white ${className}`}
+          className={`flex h-full w-full items-center justify-center bg-gradient-to-br from-cyan-400 via-pink-500 to-purple-600 font-display text-sm font-bold text-white ${className}`}
         >
           NH
         </div>
@@ -27,12 +27,12 @@ export function ProfilePortrait({
     return (
       <div
         aria-label={PROFILE.fullName}
-        className={`flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-[#F5ECFF] to-[#E9D5FF] dark:from-[#231A38] dark:to-[#161A25] p-8 text-center ${className}`}
+        className={`flex h-full w-full flex-col items-center justify-center bg-[#0E1528] p-8 text-center ${className}`}
       >
-        <span className="font-display text-4xl font-bold tracking-tight text-[#A53DFF]">
+        <span className="font-display text-4xl font-extrabold tracking-tight gradient-text-primary">
           NH
         </span>
-        <span className="mt-2 text-xs font-medium text-[var(--text-secondary)]">
+        <span className="mt-2 text-xs font-medium text-slate-300">
           {PROFILE.fullName}
         </span>
       </div>

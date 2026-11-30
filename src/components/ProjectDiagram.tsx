@@ -102,7 +102,7 @@ export function ProjectDiagram({ type, compact = false }: ProjectDiagramProps) {
           </text>
           <rect x="224" y="72" width="132" height="32" rx="5" fill="#1E222B" stroke="rgba(255,255,255,0.12)" />
           <text x="234" y="92" fill="#FFFFFF" fontSize="10" fontFamily="IBM Plex Mono, monospace">JWT Auth Middleware</text>
-          <rect x="224" y="114" width="62" height="54" rx="5" fill="#A53DFF" />
+          <rect x="224" y="114" width="62" height="54" rx="5" fill="#EC4899" />
           <text x="234" y="136" fill="#FFFFFF" fontSize="10" fontWeight="600" fontFamily="IBM Plex Mono, monospace">ADMIN</text>
           <text x="234" y="152" fill="#F3E8FF" fontSize="9" fontFamily="Plus Jakarta Sans, sans-serif">Full CRUD</text>
           <rect x="294" y="114" width="62" height="54" rx="5" fill="#1E222B" stroke="rgba(255,255,255,0.16)" />
@@ -170,7 +170,7 @@ export function ProjectDiagram({ type, compact = false }: ProjectDiagramProps) {
             {spec.left}
           </span>
         </div>
-        <div className="rounded-lg bg-[#A53DFF] px-2.5 py-2.5 text-center">
+        <div className="rounded-lg bg-gradient-to-r from-pink-500 to-purple-600 px-2.5 py-2.5 text-center">
           <span className="block font-mono text-[11px] font-medium text-white truncate">
             {spec.mid}
           </span>
