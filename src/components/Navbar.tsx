@@ -48,7 +48,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
         {/* Desktop Navigation Links */}
         <nav
           aria-label="Primary navigation"
-          className="hidden md:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[var(--text-secondary)]"
         >
           {NAV_LINKS.map((link) => (
             <a
@@ -88,7 +88,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            className="inline-flex md:hidden items-center justify-center h-10 w-10 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-pink-500 transition-colors duration-150"
+            className="inline-flex lg:hidden items-center justify-center h-10 w-10 rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-primary)] hover:border-pink-500 transition-colors duration-150"
           >
             {mobileOpen ? (
               <X className="h-5 w-5" aria-hidden="true" />
@@ -103,7 +103,7 @@ export function Navbar({ theme, onToggleTheme }: NavbarProps) {
       {mobileOpen && (
         <nav
           aria-label="Mobile navigation"
-          className="md:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-2xl px-6 py-5 shadow-2xl"
+          className="lg:hidden border-b border-[var(--border-hairline)] bg-[var(--bg-surface)]/95 backdrop-blur-2xl px-6 py-5 shadow-2xl"
         >
           <div className="flex flex-col gap-3">
             {NAV_LINKS.map((link) => (
